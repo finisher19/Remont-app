@@ -1,0 +1,223 @@
+﻿/* ===== Base reset ===== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#0e131b; color:#dfe6ee; }
+img, svg { max-width: 100%; height: auto; display: block; }
+:root{
+  --bg:#0e131b;
+  --card:#121a24;
+  --line:#1b2735;
+  --txt:#dfe6ee;
+  --muted:#9fb0c5;
+  --accent:#66e7a6; /* зелёные цифры */
+  --warn:#ff6a6a;   /* отрицательные */
+}
+
+/* ===== Layout ===== */
+.container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header{
+  display: flex; gap: 16px; align-items: center; justify-content: space-between;
+  padding: 12px 0 8px;
+}
+header h2 { margin: 0; font-weight: 700; }
+.muted{ color: var(--muted); font-size: 12px; }
+
+.row{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+select, input, button{
+  background: var(--card); color: var(--txt);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font: inherit;
+}
+button{ cursor: pointer; }
+
+/* ===== Adaptive grid for KPIs ===== */
+/* --- KPI grid: 2 колонки на мобилке, 3 на планшете, 4 на десктопе --- */
+.grid{
+  display: grid;
+  gap: 12px;
+  /* по умолчанию — телефон: 2 колонки */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* очень узкие экраны (старые 320–360px): по 1 колонке */
+@media (max-width: 360px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+/* планшеты / широкие телефоны */
+@media (min-width: 640px){
+  .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* десктоп */
+@media (min-width: 900px){
+  .grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* чуть компактнее шрифты в KPI на телефонах,
+   чтобы две колонки не «прыгали» */
+@media (max-width: 480px){
+  .kpi{ padding: 10px; }
+  .kpi .value{ font-size: 18px; }
+}
+
+
+/* ===== KPI card ===== */
+.kpi{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;      /* чтобы текст не распирал карточку */
+}
+.kpi .label{
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+}
+.kpi .value{
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kpi.negative .value{ color: var(--warn); }
+
+/* ===== Sections below (план, формы, таблица) ===== */
+section.card{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.form-row{ display:flex; gap: 10px; flex-wrap: wrap; }
+.form-row > * { flex: 1 1 220px; min-width: 0; }
+
+.ops-accordion summary{
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--muted);
+  border-top: 1px dashed var(--line);
+}
+.ops-accordion summary::-webkit-details-marker{ display:none; }
+.ops-panel{ padding: 8px 0 0; }
+
+/* ===== Table ===== */
+.table{
+  width: 100%; border-collapse: collapse; font-size: 14px;
+}
+.table th, .table td{
+  border-bottom: 1px solid var(--line);
+  padding: 10px 8px; text-align: left; vertical-align: top;
+}
+.table th{ color: var(--muted); font-weight: 600; }
+
+/* ===== Mobile tweaks ===== */
+@media (max-width: 480px){
+  header{ flex-direction: column; align-items: flex-start; gap: 8px; }
+  .kpi .value{ font-size: 18px; }
+  select, input, button{ padding: 10px; }
+  .container{ padding: 12px; }
+}
+
+/* на всякий случай предотвращаем горизонтальный скролл */
+html, body { overflow-x: hidden; }
+/* === KPI GRID: авто-обтекание без медиазапросов === */
+.grid {
+  display: grid;
+  gap: 12px;
+  /* каждая карточка может сжиматься до 180px, дальше перенос в новую колонку */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* чуть компактнее на узких экранах, чтобы 2 колонки точно влезали */
+@media (max-width: 480px){
+  .kpi { padding: 10px; }
+  .kpi .value { font-size: 18px; }
+}
+
+/* ограничим «разлёт» на десктопе максимум 4 колонки */
+@media (min-width: 1200px){
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* ==== KPI GRID: авто-обтекание без медиазапросов ==== */
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* Карточки не расталкивают колонки и не тянут ширину */
+.kpi { min-width: 0; }
+
+/* Длинные заголовки нормально переносятся */
+.kpi .label { white-space: normal; line-height: 1.2; }
+
+/* Чуть компактнее на совсем узких экранах */
+@media (max-width: 480px){
+  .kpi { padding: 10px; }
+  .kpi .value { font-size: 18px; }
+}
+
+/* На широких — максимум 4 колонки, чтобы не расползалось */
+@media (min-width: 1200px){
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* ===== KPI COLORS & CARD LOOK ===== */
+.kpi {
+  background: #111827;           /* тёмная карточка */
+  border: 1px solid #1f2937;     /* едва заметная рамка */
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.kpi .label {
+  font-size: 13px;
+  color: #9ca3af;                /* подпись — серый */
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.kpi .value {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #22c55e;                /* по умолчанию — зелёный (плюс) */
+  /* немного подравниваем цифры */
+  font-variant-numeric: tabular-nums;
+}
+
+/* 0 — серый */
+.kpi .value.zero {
+  color: #6b7280;
+}
+
+/* минус — красный */
+.kpi .value.negative {
+  color: #ef4444;
+}
+
+/* Небольшая адаптивная подстройка на очень узких экранах */
+@media (max-width: 380px) {
+  .kpi { padding: 10px 12px; }
+  .kpi .value { font-size: 18px; }
+}
